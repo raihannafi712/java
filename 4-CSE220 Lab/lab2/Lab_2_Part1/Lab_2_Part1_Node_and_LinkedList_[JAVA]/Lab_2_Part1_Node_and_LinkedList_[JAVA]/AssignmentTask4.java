@@ -22,11 +22,14 @@ public class AssignmentTask4{
         }
         head1 = prev;
         temp1 = head1;
+        //2 -> 2 -> 3 -> 0 | temp1 = head1 = 2
 
         while (temp1.next != null) {
             
             temp1 = temp1.next;
         }
+
+        //temp1 = 0
 
         while (temp2 != null) {
 

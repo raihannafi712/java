@@ -4,7 +4,6 @@
  the rest of the metods are already written
  DO NOT TOUCH any other methods or codes*/
 
-import org.w3c.dom.Node;
 
 public class HashTable {
 

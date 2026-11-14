@@ -73,14 +73,14 @@ public class HashTable {
         int idx = hashFunction(key);
 
         PairNode current = ht[idx];
-        PairNode prev = null;
+        PairNode prev = null;                           //We need prev as we will be removing nodes from the middle
 
         while (current != null ) {
             
-            if (current.key.equals(key)) {
+            if (current.key.equals(key)) {              //current.key == key compares Integer objects, not values. If key is an Integer, == checks whether both variables point to the same object. Java caches Integer objects only for -128 to 127, so this works by accident for the sample keys (34, 4, 6, 3, 22). With a key like 1000, two equal Integers are different objects, so the match fails and nothing gets removed.Use .equals() instead:
                 
-                if (prev == null) {
-                    ht[idx] = current.next;             /* First node matches  */
+                if (prev == null) {                     //If key matches the first node. Just make the head the 2nd one
+                    ht[idx] = current.next;             
 
                 } else {
                     prev.next = current.next;           /* Middle or end node matches so remove it */

@@ -31,14 +31,21 @@ public class hashing {
         //It maintains no order
 
 
-        // Syntax
-        // Map<String, Integer> mp = new HashMap<>();                                      /* Hash Map */
+        // Syntax (Creation)
+        
+        // Map<String, Integer> mp = new HashMap<>();                                   /* Hash Map */
 
-        Hashtable<String, Integer> mp = new Hashtable<>();                           /* Default constructor */
+        Hashtable<String, Integer> mp = new Hashtable<>();                              /* Default constructor */
         
         // Hashtable<String, Integer> mp = new Hashtable<>(20);                         /* Initial capacity specified */
         // Hashtable<String, Integer> mp = new Hashtable<>(20, 0.5f);                   /* Initial capacity and load factor specified */
         // Hashtable<String, Integer> table = new Hashtable<>(map);                     /* Created from another map */
+
+        // Creating hashtable with array
+        Node[] hashtable = new Node[3];
+
+
+
 
 
         // Adding elements
@@ -114,8 +121,7 @@ public class hashing {
 
 
 
-        // Ctreating hashtable with array
-        Node[] hashtable = new Node[3];
+
 
         
 
