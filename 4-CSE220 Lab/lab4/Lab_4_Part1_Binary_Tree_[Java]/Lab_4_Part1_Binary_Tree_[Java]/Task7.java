@@ -16,7 +16,7 @@ public class Task7 {
     // }
 
 
-    public static int levelSum(BTNode root) {           /* IMPORTANT */
+    public static int levelSum(BTNode root) {           /* IMPORTANT */ /*Memorize*/
 
         return level_sum_odd(root, 0) - level_sum_even(root, 0);            /* Took 2 separate helpers to get the sums of odd and even */
     }
