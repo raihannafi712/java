@@ -17,7 +17,6 @@ public class HotPotato{
             for (int j = 0; j < k; j++) {
                 
                 temp_q.enqueue(temp_q.dequeue());               /* Basically,removing the front element and adding it in the rear until the person that will be eliminated. */
-
             }
 
             String elim = (String) temp_q.dequeue();            /* The eliminated player gets removed */

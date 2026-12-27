@@ -5,17 +5,20 @@ public class Tasks {
     //Insert unweighted,weighted,undirected or directed graph matrix and it will make in a graph
     public static void adj_mat(int[][] mat){
 
-        System.out.println("Adjacency Matrix");
-        for (int i = 0; i < mat.length; i++) {
+        int row = mat.length;
+        int col = mat[0].length;
 
-            System.out.print("Vertex " + i + "-> ");
-            for (int j = 0; j < mat[i].length; j++) {
+        System.out.println("Representation of the Graph in Adj matrix");
+        for (int i = 0; i < row; i++) {
+         
+            System.out.print("Vertex " + i + " - ");
+            for (int j = 0; j < col; j++) {
 
                 System.out.print(mat[i][j] + " ");
             }
             System.out.println();
+            
         }
-        System.out.println();
     }
 
 
@@ -23,107 +26,130 @@ public class Tasks {
     //Insert unweighted,weighted,undirected or directed graph matrix and it will make in a graph
     public static Edge[] adj_list(int[][] mat){
 
-        int len = mat.length;                           //Row , col same length
-        Edge[] adj_list = new Edge[len];                //This array will have nodes in each index so it has to be a object of Edge
+        int matrix_length = mat.length;                         //Row , col same length
+        Edge [] adj_arr = new Edge[matrix_length];              //This array will have nodes in each index so it has to be a object of Edge
 
-        for (int i = 0; i < len; i++) {
+        for (int i = 0; i < matrix_length; i++) {
             
-            Edge head = null;
+            Edge head = null;                                   //Each row new head
             Edge tail = null;
+            
 
-            for (int j = 0; j < len; j++) {
-                
+            for (int j = 0; j < matrix_length; j++) {
+
                 if (mat[i][j] == 1) {
                     
-                    // Edge n = new Edge(j);                            //For unweighted ones
-                    Edge n = new Edge(j, mat[i][j], null);
-
+                    Edge n = new Edge(j);                                   //For unweighted ones
+                    //Edge n = new Edge(j, mat[i][j], null);                  // FOr weighted graph
                     if (head == null) {
                         head = n;
                         tail = n;
                     } else {
-                        
                         tail.next = n;
                         tail = n;
-
                     }
                 }
             }
-            adj_list[i] = head;                         //connecting the head to the array's index each time
+            adj_arr[i] = head;                                  //assigning head after the loop because in the first run head would be null. cannot be connected with array
         }
 
-    
         //Print
-        for (int i = 0; i < len; i++) {
+        System.out.println();
+        System.out.println("Representation of the Graph in Adj list");
+
+        for (int i = 0; i < matrix_length; i++) {
+
             System.out.print("Vertex " + i + ":");
-            Edge curr = adj_list[i];
-            while (curr != null) {
-                System.out.print(" -> " + curr.target_vertex);
-                curr = curr.next;
+            Edge temp = adj_arr[i];                             //assigning a varible to the head
+
+            while (temp != null) {
+
+                System.out.print(" -> " + temp.target_vertex);
+                temp = temp.next;
             }
             System.out.println(" -> null");
         }
         System.out.println();
 
-        return  adj_list;
+        return adj_arr;
 
     }
+
+
+
+
+
 
 
     //Task1a
     public static void maxVertDegree(int[][] matrix) {
         
-        int len = matrix.length;
-        int max_degree = 0;
-        int max_vertex_num = 0;
-        
+        int matrix_length = matrix.length;
+        int max_counter = 0;
+        int max_vert = 0;
 
-        for (int i = 0; i < len; i++) {
+        for (int i = 0; i < matrix_length; i++) {       
 
-            int curr_degree = 0;
+            int counter = 0;
 
-            for (int j = 0; j < len; j++) {
+            for (int j = 0; j < matrix_length; j++) {
                 
                 if (matrix[i][j] == 1) {
-                    curr_degree++;
+                    counter ++;
                 }
             }
 
-            if (max_degree < curr_degree ) {
-                
-                max_degree = curr_degree;
-                max_vertex_num = i;
+            if (counter > max_counter) {
+                max_counter = counter;
+                max_vert = i;
             }
-            
         }
 
-        System.out.println("vertex " + max_vertex_num + " has highest vertex =" + max_degree);
+        System.out.println("Vertex " + max_vert + " has the maximum degree = " + max_counter);
     }
     
 
     //Task1b
     public static void maxDList(Edge[] mat){
 
-        int max_degree = 0;
-        int max_d_vert = 0;
 
-        for (int i = 0; i < mat.length; i++) {
 
-            int node_count = 0;
-            Edge curr_node = mat[i];                        //Accessing the head of that index               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+        // int max_degree = 0;
+        // int max_d_vert = 0;
+
+        // for (int i = 0; i < mat.length; i++) {
+
+        //     int node_count = 0;
+        //     Edge curr_node = mat[i];                        //Accessing the head of that index               
             
-            while (curr_node != null) {
-                node_count++;
-                curr_node = curr_node.next;
-            }
+        //     while (curr_node != null) {
+        //         node_count++;
+        //         curr_node = curr_node.next;
+        //     }
 
-            if (max_degree < node_count) {
+        //     if (max_degree < node_count) {
                 
-                max_degree = node_count;
-                max_d_vert = i;
-            }
-        }
-        System.out.println("vertex " + max_d_vert + " has highest vertex =" + max_degree);
+        //         max_degree = node_count;
+        //         max_d_vert = i;
+        //     }
+        // }
+        // System.out.println("vertex " + max_d_vert + " has highest vertex =" + max_degree);
     }
 
 
@@ -374,6 +400,8 @@ public class Tasks {
     public static void main(String[] args) {
         
 
+        //TASK 0
+
         //TASK 0A
         int[][] adj_mat = {                             //undirected, unweighted graph
             {0, 1, 0, 1, 0, 1, 0}, 
@@ -389,6 +417,11 @@ public class Tasks {
 
         //TASK 0B
         Edge[] adjList = adj_list(adj_mat);
+
+
+
+
+        //TASK 1
 
         //Task1a
         maxVertDegree(adj_mat);

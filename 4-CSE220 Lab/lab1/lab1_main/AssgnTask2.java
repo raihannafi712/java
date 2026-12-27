@@ -5,9 +5,12 @@ class AssgnTask2{
     //YOU ONLY HAVE TO SUBMIT THIS METHOD, NO OTHER DRIVER CODE
     public static Integer[][] compressMatrix( Integer[][] matrix ){             /* Check note to see visually */
 
+
         int row_size = matrix.length;
         int col_size = matrix[0].length;
         Integer[][] final_mat = new Integer[row_size/2][col_size/2];
+
+        r,c will work as the final_mat array's row, col count
         int r = 0;
         
 

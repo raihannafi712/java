@@ -20,7 +20,7 @@ public class WRM {
         Patient last_p = dh.prev;
         Patient p1 = new Patient(id, name, age, bloodgroup, dh, last_p);                /* Newly added patient's next node will always be dh */
 
-        last_p.next = p1;
+        last_p.next = p1; //dh.next =p1;
         dh.prev = p1;
 
         //These 2 connections are made in the method call (constructor takes next and prev)
@@ -42,7 +42,8 @@ public class WRM {
             return ;            
         }
 
-        if (dh.next.next == null) {             //1 patient
+        //CASE 1
+        if (dh.next.next == dh) {             //1 patient
             dh.next = dh;
             dh.prev = dh;
             return ;
@@ -129,7 +130,7 @@ public class WRM {
             return;
         }
 
-        if (dh.next.next == null) {                             //case 2    (1 patient)
+        if (dh.next.next == dh) {                             //case 2    (1 patient)
             System.out.println("Only 1 patient in line");
         }
 

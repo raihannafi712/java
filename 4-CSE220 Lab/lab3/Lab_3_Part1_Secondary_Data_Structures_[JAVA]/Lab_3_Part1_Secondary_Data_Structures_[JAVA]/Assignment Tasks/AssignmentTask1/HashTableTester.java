@@ -1,5 +1,6 @@
 //DO NOT TOUCH THIS TESTER CLASS
 //DO NOT SUBMIT ANY CODES FROM HERE
+
 public class HashTableTester {
     //DO NOT TOUCH THIS TESTER MAIN METHOD    
     public static void main(String[] args){
