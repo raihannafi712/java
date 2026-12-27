@@ -24,23 +24,74 @@ public class Tasks {
 
     //1 0B
     //Insert unweighted,weighted,undirected or directed graph matrix and it will make in a graph
-    public static Edge[] adj_list(int[][] mat){
+    public static Edge[] adj_list_unweighted(int[][] mat) {
+
+    int matrix_length = mat.length;                         //Row , col same length
+    Edge [] adj_arr = new Edge[matrix_length];              //This array will have nodes in each index so it has to be a object of Edge
+
+    for (int i = 0; i < matrix_length; i++) {
+
+        Edge head = null;                                   //Each row new head
+        Edge tail = null;
+
+        for (int j = 0; j < matrix_length; j++) {
+
+            if (mat[i][j] != 0) {
+
+                Edge n = new Edge(j);                                   //For unweighted ones
+                if (head == null) {
+                    head = n;
+                    tail = n;
+                } else {
+                    tail.next = n;
+                    tail = n;
+                }
+            }
+        }
+        adj_arr[i] = head;                                  //assigning head after the loop because in the first run head would be null. cannot be connected with array
+    }
+
+    //Print
+    System.out.println();
+    System.out.println("Representation of the Graph in Adj list");
+
+    for (int i = 0; i < matrix_length; i++) {
+
+        System.out.print("Vertex " + i + ":");
+        Edge temp = adj_arr[i];                             //assigning a varible to the head
+
+        while (temp != null) {
+
+            System.out.print(" -> " + temp.target_vertex);
+            temp = temp.next;
+        }
+        System.out.println(" -> null");
+    }
+    System.out.println();
+
+    return adj_arr;
+
+    }
+
+
+
+
+    //EXTRA ( THIS ONE IS FOR WEIGHTED GRAPH INPUTS)
+    public static Edge[] adj_list_weighted(int[][] mat) {
 
         int matrix_length = mat.length;                         //Row , col same length
         Edge [] adj_arr = new Edge[matrix_length];              //This array will have nodes in each index so it has to be a object of Edge
 
         for (int i = 0; i < matrix_length; i++) {
-            
+
             Edge head = null;                                   //Each row new head
             Edge tail = null;
-            
 
             for (int j = 0; j < matrix_length; j++) {
 
-                if (mat[i][j] == 1) {
-                    
-                    Edge n = new Edge(j);                                   //For unweighted ones
-                    //Edge n = new Edge(j, mat[i][j], null);                  // FOr weighted graph
+                if (mat[i][j] != 0) {
+
+                    Edge n = new Edge(j, mat[i][j], null);                  // FOr weighted graph
                     if (head == null) {
                         head = n;
                         tail = n;
@@ -64,7 +115,7 @@ public class Tasks {
 
             while (temp != null) {
 
-                System.out.print(" -> " + temp.target_vertex);
+                System.out.print(" -> " + temp.target_vertex + " ," +  temp.elem);
                 temp = temp.next;
             }
             System.out.println(" -> null");
@@ -74,6 +125,7 @@ public class Tasks {
         return adj_arr;
 
     }
+
 
 
 
@@ -112,87 +164,60 @@ public class Tasks {
     //Task1b
     public static void maxDList(Edge[] mat){
 
+        int matrix_length = mat.length;
+        int max_counter = 0;
+        int max_d_vert = 0;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
-        // int max_degree = 0;
-        // int max_d_vert = 0;
-
-        // for (int i = 0; i < mat.length; i++) {
-
-        //     int node_count = 0;
-        //     Edge curr_node = mat[i];                        //Accessing the head of that index               
+        for (int i = 0; i <matrix_length; i++) {
             
-        //     while (curr_node != null) {
-        //         node_count++;
-        //         curr_node = curr_node.next;
-        //     }
+            Edge temp = mat[i];                         //Accessing the head of that index 
+            int counter = 0;
+        
+            while (temp != null) {
+                temp = temp.next;
+                counter++;
+            }
 
-        //     if (max_degree < node_count) {
-                
-        //         max_degree = node_count;
-        //         max_d_vert = i;
-        //     }
-        // }
-        // System.out.println("vertex " + max_d_vert + " has highest vertex =" + max_degree);
+            if (max_counter < counter) {
+                max_counter = counter;
+                max_d_vert = i;
+            }
+
+        }
+
+        System.out.println("Vertex " + max_d_vert + " has the maximum degree = " + max_counter);
+
     }
 
 
 
 
+    //ASSIGNMENT TASKS 
 
-
-
-
-
-
-
-
-    
 
     //Task2a
      public static void WeightedMaxVertDegree(int[][] matrix) {
         
-        int len = matrix.length;
-        int max_degree_sum = 0;
-        int max_vertex_num = 0;
-        
+        int matrix_length = matrix.length;
+        int max_sum = 0;
+        int max_vert = 0;
 
-        for (int i = 0; i < len; i++) {
-
-            int curr_degree_sum = 0;
-
-            for (int j = 0; j < len; j++) {
-                
-                if (matrix[i][j] != 0) {
-                    curr_degree_sum += matrix[i][j];
-                }
-            }
-
-            if (max_degree_sum < curr_degree_sum ) {
-                
-                max_degree_sum = curr_degree_sum;
-                max_vertex_num = i;
-            }
+        for (int i = 0; i < matrix_length; i++) {
             
+            int sum = 0;
+            for (int j = 0; j < matrix_length; j++) {
+                
+                sum += matrix[i][j];
+            }
+
+            if (max_sum < sum) {
+                max_sum = sum;
+                max_vert = i;
+            }
         }
 
-        System.out.println("vertex " + max_vertex_num + " has highest edge weight sum = " + max_degree_sum);
+        System.out.println("vertex " + max_vert + " has highest edge weight sum = " + max_sum);
+
     }
 
 
@@ -200,35 +225,69 @@ public class Tasks {
     //Task 2b
         public static void WeightedMaxDList(Edge[] mat){
 
-        int max_degree_sum = 0;
-        int max_d_vert = 0;
+        int matrix_length = mat.length;
+        int max_sum = 0;
+        int max_vert = 0;
 
-        for (int i = 0; i < mat.length; i++) {
-
-            int node_count_sum = 0;
-            Edge curr_node = mat[i];                        //Accessing the head of that index               
+        for (int i = 0; i < matrix_length; i++) {
             
-            while (curr_node != null) {
-                node_count_sum += curr_node.elem;
-                curr_node = curr_node.next;
+            Edge temp = mat[i];
+            int sum = 0;
+
+            while (temp != null) {
+
+                sum += temp.elem;               //adding the edge weight of each node
+                temp = temp.next;
             }
 
-            if (max_degree_sum < node_count_sum) {
-                
-                max_degree_sum = node_count_sum;
-                max_d_vert = i;
+            if (max_sum < sum) {
+                max_sum = sum;
+                max_vert = i;
             }
+
         }
-        System.out.println("vertex " + max_d_vert + " has highest vertex =" + max_degree_sum);
+
+        System.out.println("vertex " + max_vert + " has highest vertex =" + max_sum);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // int max_degree_sum = 0;
+        // int max_d_vert = 0;
+
+        // for (int i = 0; i < mat.length; i++) {
+
+        //     int node_count_sum = 0;
+        //     Edge curr_node = mat[i];                        //Accessing the head of that index               
+            
+        //     while (curr_node != null) {
+        //         node_count_sum += curr_node.elem;
+        //         curr_node = curr_node.next;
+        //     }
+
+        //     if (max_degree_sum < node_count_sum) {
+                
+        //         max_degree_sum = node_count_sum;
+        //         max_d_vert = i;
+        //     }
+        // }
+        // System.out.println("vertex " + max_d_vert + " has highest vertex =" + max_degree_sum);
     }
-
-
-
-
-
-
-
-
 
 
 
@@ -397,8 +456,16 @@ public class Tasks {
     }
 
 
+
+
+
+
+
+
+    ////  Driver codes
     public static void main(String[] args) {
         
+        //LAB TASKS
 
         //TASK 0
 
@@ -416,7 +483,7 @@ public class Tasks {
         adj_mat(adj_mat);
 
         //TASK 0B
-        Edge[] adjList = adj_list(adj_mat);
+        Edge[] adjList = adj_list_unweighted(adj_mat);
 
 
 
@@ -428,6 +495,17 @@ public class Tasks {
 
         //Task1b
         maxDList(adjList);
+
+
+
+
+
+
+
+
+        //ASSIGNMENT TASKS
+
+        //TASK 2
 
         //Task2a
         int[][] matrix = {                                  //undirected, edge-weighted graph
@@ -443,6 +521,15 @@ public class Tasks {
         WeightedMaxVertDegree(matrix);
 
 
+
+        //TASK 2b
+
+        Edge[] adjList2 = adj_list_weighted(matrix);
+        WeightedMaxDList(adjList2);
+
+
+
+        //TASK 3
 
         //Task 3a,3b
         int[][] matrix2 = {                                  //Directed,edge weighted graph
@@ -461,7 +548,7 @@ public class Tasks {
 
         //Making matrix2's adj matrix and list
         adj_mat(matrix2);
-        adj_list(matrix2);
+        // adj_list(matrix2);
 
 
 
