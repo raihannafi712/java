@@ -31,7 +31,7 @@ public class Task8 {
         swapChild(root.left, lvl, M);
         swapChild(root.right, lvl, M);
 
-
+// level starts from 0. So if M=2, then 0,1,2 got swapped
     }
     //============================================================================
 }
